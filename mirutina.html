@@ -405,14 +405,14 @@ document.addEventListener("click",e=>{const x=e.target.closest("#g2 .rmv");if(!x
 function o1draw(){const g=$("#g2");const used=new Set(ORD2.map(o=>o.i));const left=A.map((a,i)=>i).filter(i=>!used.has(i));const L=seq();
  g.innerHTML=`<div class="ow"><div class="owl"><div class="zones">${PT.map((p,k)=>{const items=ORD2.filter(o=>o.p===k);return `<div class="zone${k===AP?" act":""}" data-z="${k}" style="background:${p.c};border-color:${p.b}"><div class="zt">${p.t}${k===AP?' <span class="here">← ora metti qui</span>':' <button class="zgo" data-z2="'+k+'">Metti qui</button>'}</div><div class="zi">${items.length?items.map(o=>{const n=L.indexOf(o)+1;return `<button class="slot f" data-r="${o.i}"><span class="rmv" data-x="${o.i}" role="button" aria-label="Togli">✕</span><b>${n}</b><img src="${A[o.i].img}" alt=""><span>${A[o.i].h}</span></button>`}).join(""):`<div class="zempty">${k===AP?"Tocca un'immagine qui sotto 👇":"—"}</div>`}</div></div>`}).join("")}</div>
  <div class="row2b">${AP<2?`<button class="btn" id="onext">Avanti: ${PT[AP+1].t} ›</button>`:""}<button class="btn alt" id="oundo" ${ORD2.length?"":"disabled"}>↩ Togli l'ultima</button><button class="btn alt" id="oclr" ${ORD2.length?"":"disabled"}>🗑 Ricomincia</button></div>
- ${ORD2.length?`<div class="text">${partText(true,false).filter(Boolean).map(t=>`<p>${t}</p>`).join("")}</div>${glossary(partText(false,false).join(" "))}<p style="text-align:center;margin-top:14px"><button class="btn" id="osay">🔊 Ascolta il mio ordine</button></p>`:""}
+ ${ORD2.length?`<p style="text-align:center;margin-top:14px"><button class="btn" id="osay">🔊 Ascolta il mio ordine</button></p>`:""}
  </div><div class="owr"><div class="pile" id="pile"><p class="ptit">🖐 Le tue azioni</p>${left.length?left.map(i=>`<button data-i="${i}"><img src="${A[i].img}" alt="${A[i].it}"><div class="pl">${A[i].h}</div></button>`).join(""):`<p class="pempty">Hai usato tutte le immagini 👍</p>`}</div></div></div>
  <p class="note">Non devi usare tutte le immagini: scegli solo quelle che fai tu.</p>`;
  $$("#g2 [data-z2]").forEach(b=>b.onclick=()=>{AP=+b.dataset.z2;say(PT[AP].t.slice(3));o1draw()});
  const nx=$("#onext");if(nx)nx.onclick=()=>{AP++;say(PT[AP].t.slice(3));o1draw()};
  const u=$("#oundo");if(u)u.onclick=()=>{ORD2.pop();save2();o1draw()};
  const c=$("#oclr");if(c)c.onclick=()=>{ORD2=[];AP=0;save2();o1draw()};
- const sy=$("#osay");if(sy)sy.onclick=()=>say(partText(false,false).filter(Boolean).join(" "))}
+ const sy=$("#osay");if(sy)sy.onclick=()=>say(PT.map((p,k)=>{const it=ORD2.filter(o=>o.p===k);return it.length?p.t.replace(/^\S+\s/,"")+". "+it.map(o=>A[o.i].t).join(" "):""}).filter(Boolean).join(" "))}
 /* 4 deporte */
 let SPS=store.get("midia-sport",-1),DS=store.get("midia-dias",[]);
 function sportSentence(){if(SPS<0||!DS.length)return null;const d=DS.slice().sort((a,b)=>a-b);const n=d.length;
@@ -479,15 +479,15 @@ const VB=[
  {k:"empezar",it:"cominciare",ch:["e","ie"],ex:"Las clases emp<span class=\"o\">ie</span>zan a las ocho.",
   f:["emp<span class=\"o\">ie</span>zo","emp<span class=\"o\">ie</span>zas","emp<span class=\"o\">ie</span>za","emp<span class=\"e0\">e</span>zamos","emp<span class=\"e0\">e</span>záis","emp<span class=\"o\">ie</span>zan"],
   w:["empezo","empezas","empeza","empiezamos","empiezáis","empezan"]},
- {k:"vestirse",it:"vestirsi",ch:["e","i"],ex:"Me v<span class=\"o\">i</span>sto a las siete.",
-  f:["me v<span class=\"o\">i</span>sto","te v<span class=\"o\">i</span>stes","se v<span class=\"o\">i</span>ste","nos v<span class=\"e0\">e</span>stimos","os v<span class=\"e0\">e</span>stís","se v<span class=\"o\">i</span>sten"],
-  w:["me vesto","te vestes","se veste","nos vistimos","os vistís","se vesten"]},
+ {k:"pedir",it:"chiedere",ch:["e","i"],ex:"P<span class=\"o\">i</span>do ayuda al profe.",
+  f:["p<span class=\"o\">i</span>do","p<span class=\"o\">i</span>des","p<span class=\"o\">i</span>de","p<span class=\"e0\">e</span>dimos","p<span class=\"e0\">e</span>dís","p<span class=\"o\">i</span>den"],
+  w:["pedo","pedes","pede","pidimos","pidís","peden"]},
  {k:"volver",it:"tornare",ch:["o","ue"],ex:"V<span class=\"o\">ue</span>lvo a casa a las dos.",
   f:["v<span class=\"o\">ue</span>lvo","v<span class=\"o\">ue</span>lves","v<span class=\"o\">ue</span>lve","v<span class=\"e0\">o</span>lvemos","v<span class=\"e0\">o</span>lvéis","v<span class=\"o\">ue</span>lven"],
   w:["volvo","volves","volve","vuelvemos","vuelvéis","volven"]},
- {k:"acostarse",it:"andare a letto",ch:["o","ue"],ex:"Me ac<span class=\"o\">ue</span>sto a las diez.",
-  f:["me ac<span class=\"o\">ue</span>sto","te ac<span class=\"o\">ue</span>stas","se ac<span class=\"o\">ue</span>sta","nos ac<span class=\"e0\">o</span>stamos","os ac<span class=\"e0\">o</span>stáis","se ac<span class=\"o\">ue</span>stan"],
-  w:["me acosto","te acostas","se acosta","nos acuestamos","os acuestáis","se acostan"]},
+ {k:"dormir",it:"dormire",ch:["o","ue"],ex:"D<span class=\"o\">ue</span>rmo ocho horas.",
+  f:["d<span class=\"o\">ue</span>rmo","d<span class=\"o\">ue</span>rmes","d<span class=\"o\">ue</span>rme","d<span class=\"e0\">o</span>rmimos","d<span class=\"e0\">o</span>rmís","d<span class=\"o\">ue</span>rmen"],
+  w:["dormo","dormes","dorme","duermimos","duermís","dormen"]},
  {k:"jugar",it:"giocare",ch:["u","ue"],ex:"J<span class=\"o\">ue</span>go al fútbol.",
   f:["j<span class=\"o\">ue</span>go","j<span class=\"o\">ue</span>gas","j<span class=\"o\">ue</span>ga","j<span class=\"e0\">u</span>gamos","j<span class=\"e0\">u</span>gáis","j<span class=\"o\">ue</span>gan"],
   w:["jugo","jugas","juga","juegamos","juegáis","jugan"]}
