@@ -105,7 +105,15 @@ ul.ins{list-style:none;font-size:18px;line-height:1.45;margin:14px 0}ul.ins li{m
 .pack{position:relative;font:inherit;background:#fff;color:#141827;border:4px solid #fff;border-radius:14px;padding:8px 4px;cursor:pointer;text-align:center;font-weight:700}
 .pack .clock{width:100%;max-width:120px;height:auto;margin:0 auto}
 .pack .n{position:absolute;left:6px;top:6px;background:#ffcc33;border-radius:6px;padding:0 7px;font-weight:900}
-.pack.ok{border-color:#2f9e44;background:#c9f3d5}.pack.ko{opacity:.4}.pack:disabled{cursor:default}
+.pack.ok{border-color:#2f9e44;background:#c9f3d5}
+.treebox{display:flex;align-items:center;justify-content:center;gap:12px;margin:8px 0;font-size:20px}
+.treesvg{width:90px;height:auto;filter:drop-shadow(0 0 6px #ffd24d55)}
+.treesvg.big{display:block;width:150px;margin:6px auto}
+.treesvg.mini{width:34px;margin:-6px 0 -4px;filter:none}
+.pkp{display:inline-flex;align-items:center;gap:4px}
+.treesvg .nb{animation:nb .8s ease-in-out 4;transform-box:fill-box;transform-origin:center}
+@keyframes nb{50%{transform:scale(2.2);opacity:1}}
+@media(max-height:500px){.treesvg{width:60px}.treesvg.big{width:90px}}.pack.ko{opacity:.4}.pack:disabled{cursor:default}
 @media(max-height:500px){.sayb{font-size:16px;padding:8px 12px}.sayb span{font-size:34px}.pack .clock{max-width:80px}}
 @media(max-width:640px){.q{font-size:20px}.q .vb{font-size:26px}.opt{font-size:18px}.mt{font-size:24px}.story{font-size:18px}#money{font-size:24px}#stars{font-size:20px}.clock{width:110px;height:110px}.lv b{font-size:18px}}
 @media(max-height:500px){.res{font-size:34px}.story{margin:5px 0}#panel{padding:10px 14px}.q{font-size:18px;margin:6px 0}.q .vb{font-size:22px}.opt{font-size:17px;padding:7px;min-height:0}.clock{width:96px;height:96px}.btn{font-size:17px;padding:7px 14px;margin-top:8px}.fb{font-size:16px;padding:6px 10px}.story{font-size:17px}.who{font-size:40px}}
@@ -377,8 +385,8 @@ const TEAMS=[["🔴","Rojo","#ff8a8a"],["🔵","Azul","#8ab8ff"],["🟢","Verde"
 const teamsTxt=arr=>arr.map((v,i)=>`<span style="color:${TEAMS[i][2]}">${TEAMS[i][0]} ${v} €</span>`).join(" &nbsp; ");
 function hud(){$("#money").innerHTML=team?teamsTxt(money):`${money[0]} €`;$("#money").classList.toggle("t",team);
  $("#stars").innerHTML=[1,2,3,4,5].map(i=>`<span class="st ${i<=stars?"on":""}">★</span>`).join("");$("#stars").classList.toggle("flash",!!police);
- $("#prog").textContent=`⭐ ${starsTot()}/12`;$("#pk").textContent=`📦 ${SAVE.pk} · 🎄 ${Math.min(SAVE.del,12)}/12`;
- const c=curZone(),td=$("#todo");td.classList.toggle("on",!!c&&started(c)&&!M);if(c)td.innerHTML=`⚠️ ¡Misión incompleta! ${c.ic} ${c.name}: ${manca(miss(c))}`;$("#bfr").textContent=`🧩 ${collected().length}/12`;$("#bmute").textContent=SAVE.snd?"🔊":"🔇"}
+ $("#prog").textContent=`⭐ ${starsTot()}/12`;{const n=Math.min(SAVE.del,12),k=`${SAVE.pk}|${n}`;const P=$("#pk");if(P.dataset.k!==k){P.dataset.k=k;P.innerHTML=`📦 ${SAVE.pk} · ${treeSVG(n,-1).replace('class="treesvg"','class="treesvg mini"')} ${n}/12`}}
+ const c=curZone(),td=$("#todo"),inc=!!c&&started(c);td.classList.toggle("on",(inc||!!SAVE.treeGo)&&!M);if(inc)td.innerHTML=`⚠️ ¡Misión incompleta! ${c.ic} ${c.name}: ${manca(miss(c))}`;else if(SAVE.treeGo)td.innerHTML="🎄 ¡El árbol está encendido! Ve a la Plaza Mayor: sigue la flecha verde 🟢";$("#bfr").textContent=`🧩 ${collected().length}/12`;$("#bmute").textContent=SAVE.snd?"🔊":"🔇"}
 function modeTog(sel){$(sel).innerHTML=[["normal","✏️ Normale","scrivi i verbi"],["easy","🌟 Facile","scegli tra due"]].map(([k,t,d])=>`<button data-m="${k}" class="${SAVE.mode===k?"on":""}">${t}<small>${d}</small></button>`).join("");$$(sel+" [data-m]").forEach(b=>b.onclick=()=>{SAVE.mode=b.dataset.m;save();modeTog(sel)})}
 function startScreen(){
  show(`<div class="logo">MADRID CAOS<small>NAVIDAD · MISIÓN ESPAÑOL</small></div>
@@ -499,7 +507,7 @@ function menu(){if(M)return;paused=true;show(`<div class="mt">☰ Menú</div><p 
  <div class="lvls">${ZONES.map((z,i)=>`<div class="lv" style="cursor:default"><b>${z.ic}</b>${z.name}<small>${unlocked(i)?lvOf(z.id).map(x=>x?"⭐":"☆").join(""):"🔒"}</small></div>`).join("")}</div><p class="story" style="text-align:center">📦 Paquetes: <b>${SAVE.pk}</b> · 🎄 Entregas: <b>${Math.min(SAVE.del,12)}/12</b></p>
  <div class="row"><button class="btn" id="mres">▶ Continua</button><button class="btn gray" id="mreset">🗑 Ricomincia</button></div><div id="rc"></div>`);
  $("#mres").onclick=closeMission;$("#mreset").onclick=()=>{$("#rc").innerHTML=`<p class="story" style="text-align:center">Sicuro? Perdi stelle e soldi.</p><div class="row"><button class="btn red" id="ry">Sì</button><button class="btn gray" id="rn">No</button></div>`;
-  $("#ry").onclick=()=>{SAVE={mode:SAVE.mode,lv:{},money:0,snd:SAVE.snd,solved:false,q:{},pk:0,del:0};vecs=[];save();money=team?Array(NT).fill(0):[0];stars=0;police=null;hud();closeMission()};$("#rn").onclick=()=>$("#rc").innerHTML=""}}
+  $("#ry").onclick=()=>{SAVE={mode:SAVE.mode,lv:{},money:0,snd:SAVE.snd,solved:false,q:{},pk:0,del:0,treeGo:false};vecs=[];save();money=team?Array(NT).fill(0):[0];stars=0;police=null;hud();closeMission()};$("#rn").onclick=()=>$("#rc").innerHTML=""}}
 
 /* ===================== INPUT ===================== */
 const MAP={ArrowUp:"up",KeyW:"up",ArrowDown:"down",KeyS:"down",ArrowLeft:"left",KeyA:"left",ArrowRight:"right",KeyD:"right"};
@@ -550,6 +558,8 @@ function update(dt){const L=K.left,Rr=K.right,U=K.up,D=K.down;const jl=Math.hypo
   sirenT+=dt;if(sirenT>32){sirenT=0;if(dist(police,e)<700)siren(Math.floor(performance.now()/500)%2)}
   if(dist(police,e)<e.r+police.r+3)return busted()}
  for(const p of PKG){if(p.t>0){p.t-=dt;if(p.t<=0)pkgPos(p)}else if(dist(p,e)<e.r+18){p.t=1200;SAVE.pk++;SFX.coin();save();hud();if(SAVE.pk===1&&!SAVE.del)toast("📦 ¡Un paquete! Llévalo a un vecino 🙋 (puntos rosas en el mapa)");else toast(`📦 +1 paquete · tienes ${SAVE.pk}`)}}
+ if(PARTY>0)PARTY-=dt;
+ if(SAVE.treeGo&&dist(e,{x:ZONES[4].ob.x,y:ZONES[4].ob.y})<170){SAVE.treeGo=false;save();PARTY=420;SFX.win();say("¡Qué bonito! ¡Feliz Navidad!");toast("🎄✨ ¡Qué bonito! ¡Feliz Navidad! ✨🎄");hud()}
  for(const v of vecs){const d=dist(e,v);if(d<e.r+26){if(!v.inside){v.inside=true;if(SAVE.pk>0)return vecMenu(v);toast(`🙋 ${v.name} espera un paquete 📦: ¡búscalo en la calle!`)}}else if(d>70)v.inside=false}
  ZONES.forEach((z,i)=>{const d=dist(e,z.mk);
   if(d<34){if(!z.inside){z.inside=true;if(!unlocked(i)){const c=curZone();toast(c?`🔒 Prima completa ${c.ic} ${c.name}: ${manca(miss(c))}`:"🔒 Luogo chiuso")}else return zoneMenu(z)}}else if(d>55)z.inside=false})}
@@ -560,7 +570,7 @@ function pkgPos(p){let k=0;do{p.x=60+Math.random()*(W-120);p.y=60+Math.random()*
 const PKG=Array.from({length:18},()=>pkgPos({t:0}));
 const VSPOT=[];ZONES.forEach(z=>{const b=z.blk;[[24,24],[b.w-24,24],[24,b.h-24],[b.w-24,b.h-24]].forEach(([dx,dy])=>VSPOT.push({x:b.x+dx,y:b.y+dy}))});
 const VNAMES=[["Lucía","👧"],["Mateo","👦"],["Carmen","👩"],["Pablo","🧑"],["Sofía","👧"],["Hugo","👦"],["Martina","👩"],["Diego","🧑"],["Elena","👵"],["Álvaro","👴"],["Valeria","👧"],["Marcos","👦"]];
-let vecs=[],vn=Math.floor(Math.random()*12);
+let vecs=[],vn=Math.floor(Math.random()*12),PARTY=0;
 function spawnVec(){const e=ent();let k=0;while(vecs.length<3&&k++<20){const ok=VSPOT.filter(p=>dist(p,e)>300&&vecs.every(v=>dist(v,p)>300));if(!ok.length)break;const p=pick(ok),n=VNAMES[vn++%12];
  vecs.push({x:p.x,y:p.y,name:n[0],em:n[1],type:(SAVE.del+vecs.length)%2,inside:false})}}
 const HACT=["Vuelvo a casa","Salgo de casa","Me levanto","Ceno","Me acuesto","Meriendo","Empiezo los deberes"];
@@ -588,9 +598,14 @@ function vecMenu(v){paused=true;stopMove();const hello=pick(["¡Hola!","¡Buenas
   if(!o.good){b.disabled=true;b.classList.add("ko");SFX.no();$("#fb").innerHTML=`<div class="fb ko">❌ <b>¡Casi!</b> No es correcto. Escucha otra vez a ${v.name} 🔊 y vuelve a intentarlo.</div>`;return}
   $$("#panel .pack").forEach(x=>x.disabled=true);b.classList.add("ok");SAVE.pk--;SAVE.del++;money[0]+=50;SAVE.money=money[0];vecs=vecs.filter(x=>x!==v);save();hud();SFX.win();setTimeout(()=>say("¡Muchas gracias! ¡Feliz Navidad!"),400);
   const full=SAVE.del===12;
-  $("#fb").innerHTML=`<div class="fb ok">✅ <b>¡Muchas gracias! ¡Feliz Navidad!</b> Propina: <b>+50 €</b><div>${exp}</div><div class="exp">🎄 Entregas: <b>${Math.min(SAVE.del,12)}/12</b>. ${full?"¡El árbol de la Plaza Mayor está encendido!":"¡Nuevas luces en el árbol de la Plaza Mayor!"}</div></div>`;
+  $("#fb").innerHTML=`<div class="fb ok">✅ <b>¡Muchas gracias! ¡Feliz Navidad!</b> Propina: <b>+50 €</b><div>${exp}</div><div class="treebox">${treeSVG(Math.min(SAVE.del,12),Math.min(SAVE.del,12)-1)}<div><b>🎄 ${Math.min(SAVE.del,12)}/12</b></div></div><div class="exp">🎄 Entregas: <b>${Math.min(SAVE.del,12)}/12</b>. ${full?"¡El árbol de la Plaza Mayor está encendido!":"¡Nuevas luces en el árbol de la Plaza Mayor!"}</div></div>`;
   $("#vr").innerHTML=`<button class="btn" id="nx">Continuar ▶</button>`;$("#nx").onclick=full?treeDone:closeMission;try{$("#nx").focus({preventScroll:true});$("#nx").scrollIntoView({block:"nearest"})}catch(e){}})}
-function treeDone(){SFX.win();show(`<div class="res">🎄✨🎉</div><div class="mt" style="text-align:center">¡EL ÁRBOL ESTÁ ENCENDIDO!</div><p class="story" style="text-align:center">Has entregado 12 paquetes: ¡todo el barrio te da las gracias! ¡Feliz Navidad!</p><p class="itx" style="text-align:center">Ve a la Plaza Mayor a ver el árbol. Puedes seguir entregando paquetes y ganar propinas.</p><div class="row"><button class="btn" id="back">Volver a la calle 🚗</button></div>`);$("#back").onclick=closeMission}
+const TB=[[50,30],[42,44],[58,44],[34,58],[50,60],[66,58],[28,74],[44,76],[60,76],[74,74],[38,90],[62,90]];
+function treeSVG(n,nw){const C=["#ff4d4d","#ffd24d","#4dff88","#4dc3ff"];
+ return `<svg class="treesvg" viewBox="0 0 100 112" aria-label="Albero di Natale con ${n} luci accese su 12"><polygon points="50,8 78,52 22,52" fill="#1f6b33"/><polygon points="50,24 86,80 14,80" fill="#237a3a"/><polygon points="50,44 92,100 8,100" fill="#2e8a45"/><rect x="44" y="100" width="12" height="10" fill="#6a3a1a"/>
+ <polygon points="50,0 53,7 61,7 55,12 57,19 50,15 43,19 45,12 39,7 47,7" fill="${n>=12?"#ffd24d":"#8a8f98"}"/>
+ ${TB.map(([x,y],i)=>{const lit=i<n;return `<circle cx="${x}" cy="${y}" r="${lit?5:3.5}" fill="${lit?C[i%4]:"#123d22"}" ${i===nw?'class="nb"':""}/>${lit?`<circle cx="${x}" cy="${y}" r="9" fill="${C[i%4]}" opacity=".3" ${i===nw?'class="nb"':""}/>`:""}`}).join("")}</svg>`}
+function treeDone(){SAVE.treeGo=true;save();SFX.win();show(`<div class="res">🎄✨🎉</div><div class="mt" style="text-align:center">¡EL ÁRBOL ESTÁ ENCENDIDO!</div><p class="story" style="text-align:center">Has entregado 12 paquetes: ¡todo el barrio te da las gracias! ¡Feliz Navidad!</p>${treeSVG(12,-1).replace('class="treesvg"','class="treesvg big"')}<p class="story" style="text-align:center">🟢 ¡Sigue la <b>flecha verde</b> y ve a la Plaza Mayor a ver el árbol!</p><p class="itx" style="text-align:center">Puedes seguir entregando paquetes y ganar propinas.</p><div class="row"><button class="btn" id="back">Volver a la calle 🚗</button></div>`);$("#back").onclick=closeMission}
 function drawTreeLights(now){const z=ZONES[4],o=z.ob,n=Math.min(24,SAVE.del*2),full=SAVE.del>=12;
  if(full){const g=ctx.createRadialGradient(o.x,o.y,10,o.x,o.y,150);g.addColorStop(0,"rgba(255,220,120,.55)");g.addColorStop(1,"rgba(255,220,120,0)");ctx.fillStyle=g;ctx.fillRect(o.x-150,o.y-150,300,300)}
  for(let i=0;i<24;i++){const a=i/24*Math.PI*2,r=i%2?28:50,x=o.x+Math.cos(a)*r,y=o.y+Math.sin(a)*r,lit=i<n;const c=["#ff4d4d","#ffd24d","#4dff88","#4dc3ff"][i&3];
@@ -668,6 +683,9 @@ function render(now){const e=ent(),vw=VW/zoom,vh=VH/zoom;
  /* arrow to next goal */
  let tgt=null,td=1e9;ZONES.forEach((z,i)=>{if(!unlocked(i)||lvOf(z.id)[1])return;const d=dist(z.mk,e);if(d<td){td=d;tgt=z}});
  if(tgt&&td>160){const a=Math.atan2(tgt.mk.y-e.y,tgt.mk.x-e.x);ctx.save();ctx.translate(e.x+Math.cos(a)*58,e.y+Math.sin(a)*58);ctx.rotate(a);ctx.fillStyle="#ffcc33";ctx.strokeStyle="#000";ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(14,0);ctx.lineTo(-9,-11);ctx.lineTo(-4,0);ctx.lineTo(-9,11);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore()}
+ /* green arrow to the tree */
+ if(SAVE.treeGo){const T={x:ZONES[4].ob.x,y:ZONES[4].ob.y};const d=dist(T,e);if(d>170){const a=Math.atan2(T.y-e.y,T.x-e.x);ctx.save();ctx.translate(e.x+Math.cos(a)*78,e.y+Math.sin(a)*78);ctx.rotate(a);ctx.fillStyle="#3ddc6a";ctx.strokeStyle="#000";ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(18,0);ctx.lineTo(-11,-14);ctx.lineTo(-5,0);ctx.lineTo(-11,14);ctx.closePath();ctx.fill();ctx.stroke();ctx.font="18px serif";ctx.rotate(-a);ctx.fillText("🎄",0,-20);ctx.restore()}}
+ if(PARTY>0){const o=ZONES[4].ob;for(let i=0;i<40;i++){const a=i/40*Math.PI*2+now/700,r=70+((now/6+i*37)%120);ctx.fillStyle=["#ff4d4d","#ffd24d","#4dff88","#4dc3ff","#fff"][i%5];ctx.beginPath();ctx.arc(o.x+Math.cos(a)*r,o.y+Math.sin(a)*r*.8,4,0,7);ctx.fill()}}
  /* snow */
  ctx.setTransform(DPR,0,0,DPR,0,0);ctx.fillStyle="#ffffffcc";for(const f of flakes){f.y+=f.v*16;f.x+=Math.sin(now/900+f.s)*.0004;if(f.y>1)f.y=0;ctx.beginPath();ctx.arc(f.x*VW,f.y*VH,f.s,0,7);ctx.fill()}
  /* minimap */
