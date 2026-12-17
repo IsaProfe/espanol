@@ -110,7 +110,8 @@ h1,h2,.f{font-family:"Lilita One","Arial Black",sans-serif;font-weight:400;line-
 <script>
 "use strict";
 /* ========== CONTENUTI: qui si cambiano parole e frasi ========== */
-/* frase segreta: 12 parole, tutte diverse */
+/* frase segreta: 12 parole, tutte diverse (se la cambi, cambia anche la traduzione) */
+const FRASE_IT="La notte di San Silvestro, a mezzanotte, gli spagnoli mangiano dodici chicchi d'uva perché portano fortuna.",USANZA="È una vera tradizione: si mangia un chicco a ogni rintocco dell'orologio, uno per ogni mese dell'anno nuovo.";
 const FRASE=["En","Nochevieja,","a","medianoche,","los","españoles","comen","doce","uvas","porque","traen","suerte."];
 const PERS=["yo","tú","él · ella","nosotros","vosotros","ellos · ellas"];
 const VERB={ser:["soy","eres","es","somos","sois","son"],estar:["estoy","estás","está","estamos","estáis","están"],tener:["tengo","tienes","tiene","tenemos","tenéis","tienen"],
@@ -130,18 +131,18 @@ const SAL=[
  ["Come si dice <big>«Piacere!»</big> quando conosci qualcuno?","¡Mucho gusto!",["¡Muchas gracias!","¡Hasta pronto!"],"<b>¡Mucho gusto!</b> = Piacere!",2],
  ["Come si dice <big>«Buon Natale!»</big>","¡Feliz Navidad!",["¡Feliz cumpleaños!","¡Buenas noches!"],"<b>Navidad</b> = Natale → <b>¡Feliz Navidad!</b>",1],
  ["Come si dice <big>«Felice anno nuovo!»</big>","¡Feliz Año Nuevo!",["¡Feliz Navidad!","¡Feliz cumpleaños!"],"<b>Año Nuevo</b> = anno nuovo.",2],
- ["Quale di queste è una <big>despedida?</big>","¡Hasta luego!",["¡Hola!","¿Qué tal?"],"Le <b>despedidas</b> si usano quando vai via; i <b>saludos</b> quando arrivi.",2],
- ["Quale di queste è un <big>saludo?</big>","¡Hola!",["¡Adiós!","¡Hasta mañana!"],"I <b>saludos</b> si usano quando arrivi; le <b>despedidas</b> quando vai via.",2],
- ["Un duende ti chiede: <big>¿Qué tal?</big> Che cosa rispondi?","Muy bien, gracias.",["Me llamo Dani.","Hasta mañana."],"<b>¿Qué tal?</b> = Come va? → <b>Muy bien, gracias.</b>",1],
- ["Un duende ti chiede: <big>¿Cómo te llamas?</big> Che cosa rispondi?","Me llamo Lucía.",["Estoy muy bien.","Tengo doce años."],"<b>¿Cómo te llamas?</b> = Come ti chiami? → <b>Me llamo…</b>",1]];
-/* [frase, persona, verbo, (altre persone da evitare)] */
-const LLAM=[["¡Hola! Yo ___ Papá Noel.",0],["¿Cómo ___ tú?",1],["Mi hermana ___ Isa.",2],["Nosotros ___ Dani y Marcos.",3],["¿Cómo ___ vosotros?",4],["Mis abuelos ___ Carmen y Luis.",5],["El reno de Papá Noel ___ Copito.",2],["Los dos duendes ___ Pim y Pom.",5]];
+ ["Quale di queste è una <big>despedida?</big><small>despedida = saluto per andare via</small>","¡Hasta luego!",["¡Hola!","¿Qué tal?"],"Le <b>despedidas</b> si usano quando vai via; i <b>saludos</b> quando arrivi.",2],
+ ["Quale di queste è un <big>saludo?</big><small>saludo = saluto per quando arrivi</small>","¡Hola!",["¡Adiós!","¡Hasta mañana!"],"I <b>saludos</b> si usano quando arrivi; le <b>despedidas</b> quando vai via.",2],
+ ["Un folletto ti chiede: <big>¿Qué tal?</big> Che cosa rispondi?","Muy bien, gracias.",["Me llamo Dani.","Hasta mañana."],"<b>¿Qué tal?</b> = Come va? → <b>Muy bien, gracias.</b>",1],
+ ["Un folletto ti chiede: <big>¿Cómo te llamas?</big> Che cosa rispondi?","Me llamo Lucía.",["Estoy muy bien.","Tengo doce años."],"<b>¿Cómo te llamas?</b> = Come ti chiami? → <b>Me llamo…</b>",1]];
+/* [frase, persona, traduzione] */
+const LLAM=[["¡Hola! Yo ___ Papá Noel.",0,"Ciao! Io mi chiamo Babbo Natale."],["¿Cómo ___ tú?",1,"Come ti chiami tu?"],["Mi hermana ___ Isa.",2,"Mia sorella si chiama Isa."],["Nosotros ___ Dani y Marcos.",3,"Noi ci chiamiamo Dani e Marcos."],["¿Cómo ___ vosotros?",4,"Come vi chiamate voi?"],["Mis abuelos ___ Carmen y Luis.",5,"I miei nonni si chiamano Carmen e Luis."],["El reno de Papá Noel ___ Copito.",2,"La renna di Babbo Natale si chiama Copito."],["Los dos duendes ___ Pim y Pom.",5,"I due folletti si chiamano Pim e Pom."]];
 const DIAS=["lunes","martes","miércoles","jueves","viernes","sábado","domingo"],DIT=["lunedì","martedì","mercoledì","giovedì","venerdì","sabato","domenica"];
 const EST=["la primavera","el verano","el otoño","el invierno"],EIT=["la primavera","l'estate","l'autunno","l'inverno"],EEM=["🌷","🏖️","🍂","⛄"];
-const ESTQ=[["Hace mucho frío y nieva.",3],["Es Navidad en España.",3],["Vamos a la playa y hace mucho calor.",1],["Las hojas caen de los árboles.",2],["Nacen las flores.",0],["No hay clases en julio y agosto.",1],["Hacemos un muñeco de nieve.",3]];
+const ESTQ=[["Hace mucho frío y nieva.",3,"Fa molto freddo e nevica.","hace mucho frío = fa molto freddo"],["Es Navidad en España.",3,"È Natale in Spagna."],["Vamos a la playa y hace mucho calor.",1,"Andiamo in spiaggia e fa molto caldo.","hace mucho calor = fa molto caldo"],["No hay clases en julio y agosto.",1,"A luglio e agosto non c'è scuola."],["Estamos en enero.",3,"Siamo a gennaio."],["Estamos en abril.",0,"Siamo ad aprile."],["Estamos en mayo.",0,"Siamo a maggio."],["Estamos en octubre.",2,"Siamo a ottobre."],["Estamos en noviembre.",2,"Siamo a novembre."]];
 /* colori: [italiano, masch., femm., m. plur., f. plur., esadecimale] */
 const COL=[["rosso","rojo","roja","rojos","rojas","#d62839"],["giallo","amarillo","amarilla","amarillos","amarillas","#ffd02e"],["bianco","blanco","blanca","blancos","blancas","#ffffff"],["nero","negro","negra","negros","negras","#22222a"],
- ["viola","morado","morada","morados","moradas","#7b3fb5"],["verde","verde","verde","verdes","verdes","#2a9d55"],["azzurro / blu","azul","azul","azules","azules","#2273d8"],["grigio","gris","gris","grises","grises","#8d939c"],
+ ["viola","violeta","violeta","violeta","violeta","#7b3fb5"],["verde","verde","verde","verdes","verdes","#2a9d55"],["azzurro / blu","azul","azul","azules","azules","#2273d8"],["grigio","gris","gris","grises","grises","#8d939c"],
  ["marrone","marrón","marrón","marrones","marrones","#7a4a26"],["rosa","rosa","rosa","rosa","rosa","#ff8fc0"],["arancione","naranja","naranja","naranja","naranja","#ff8a1f"]];
 /* nomi: [singolare, plurale, genere, it. determ., it. indeterm., it. plur., plurali sbagliati, emoji] */
 const NOM=[
@@ -171,19 +172,19 @@ const NOM=[
  ["pez","peces","m","il pesce","un pesce","i pesci",["pezes","pezs"],"🐟"],
  ["voz","voces","f","la voce","una voce","le voci",["vozes","vozs"],""],
  ["muñeca","muñecas","f","la bambola","una bambola","le bambole",["muñeche","muñecaes"],""]];
-/* verbi con infinito dato: [frase, persona, verbo] */
-const FRA=[["Yo ___ italiano.",0,"ser"],["¿De dónde ___ tú?",1,"ser"],["Papá Noel ___ muy simpático.",2,"ser"],["Dani y yo ___ amigos.",3,"ser"],["¿Vosotros ___ hermanos?",4,"ser"],["Los duendes ___ pequeños.",5,"ser"],
- ["Yo ___ en casa.",0,"estar"],["¿Dónde ___ tú?",1,"estar"],["El trineo ___ en el garaje.",2,"estar"],["Isa y yo ___ muy contentos.",3,"estar"],["¿Cómo ___ vosotros?",4,"estar"],["Los renos ___ cansados.",5,"estar"],
- ["Yo ___ un perro.",0,"tener"],["¿Cuántos años ___ tú?",1,"tener"],["Papá Noel ___ una barba blanca.",2,"tener"],["Nosotros ___ muchos regalos.",3,"tener"],["¿Vosotros ___ frío?",4,"tener"],["Los niños ___ vacaciones.",5,"tener"]];
-/* ser, estar o tener? [frase, persona, verbo, spiegazione] */
-const CUAL=[["Yo ___ doce años.",0,"tener","L'età si dice con <b>tener</b>."],["Mi hermano ___ quince años.",2,"tener","L'età si dice con <b>tener</b>."],["Nosotros ___ hambre.",3,"tener","Fame, sete, freddo, sonno: sempre con <b>tener</b>."],["Los duendes ___ mucho trabajo.",5,"tener","<b>Tener</b> = avere, possedere."],["Yo ___ los ojos verdes.",0,"tener","Per occhi, capelli e barba si usa <b>tener</b>."],
- ["Madrid ___ en España.",2,"estar","Per dire dove si trova una cosa si usa <b>estar</b>."],["Los regalos ___ en el trineo.",5,"estar","Per dire dove si trova una cosa si usa <b>estar</b>."],["Hoy Papá Noel ___ enfermo.",2,"estar","Per come ti senti in quel momento si usa <b>estar</b>."],["Yo ___ muy cansada hoy.",0,"estar","Per come ti senti in quel momento si usa <b>estar</b>."],["¿Dónde ___ los renos?",5,"estar","Con <b>¿Dónde?</b> per un luogo si usa <b>estar</b>."],
- ["Mi madre ___ médica.",2,"ser","Per la professione si usa <b>ser</b>."],["Nosotros ___ de Italia.",3,"ser","Per la provenienza si usa <b>ser</b>."],["Tú ___ mi mejor amigo.",1,"ser","Per dire chi è una persona si usa <b>ser</b>."],["Hoy ___ martes.",2,"ser","Per i giorni si usa <b>ser</b>."],["Isa y Dani ___ españoles.",5,"ser","Per la nazionalità si usa <b>ser</b>."]];
+/* verbi: il verbo da coniugare e sempre indicato. [frase, persona, verbo, traduzione] */
+const FRA=[["Yo ___ italiano.",0,"ser","Io sono italiano."],["¿De dónde ___ tú?",1,"ser","Di dove sei tu?"],["Papá Noel ___ muy simpático.",2,"ser","Babbo Natale è molto simpatico."],["Dani y yo ___ amigos.",3,"ser","Dani e io siamo amici."],["¿Vosotros ___ hermanos?",4,"ser","Voi siete fratelli?"],["Los duendes ___ pequeños.",5,"ser","I folletti sono piccoli."],
+ ["Yo ___ en casa.",0,"estar","Io sono a casa."],["¿Dónde ___ tú?",1,"estar","Dove sei tu?"],["El trineo ___ en el garaje.",2,"estar","La slitta è in garage."],["Isa y yo ___ muy contentos.",3,"estar","Isa e io siamo molto contenti."],["¿Cómo ___ vosotros?",4,"estar","Come state voi?"],["Los renos ___ cansados.",5,"estar","Le renne sono stanche."],
+ ["Yo ___ un perro.",0,"tener","Io ho un cane."],["¿Cuántos años ___ tú?",1,"tener","Quanti anni hai tu?"],["Papá Noel ___ una barba blanca.",2,"tener","Babbo Natale ha una barba bianca."],["Nosotros ___ muchos regalos.",3,"tener","Noi abbiamo molti regali."],["¿Vosotros ___ frío?",4,"tener","Voi avete freddo?"],["Los niños ___ vacaciones.",5,"tener","I bambini hanno le vacanze."]];
+/* altre frasi, solo nel Nivel 2 */
+const FRA2=[["Yo ___ doce años.",0,"tener","Io ho dodici anni."],["Mi hermano ___ quince años.",2,"tener","Mio fratello ha quindici anni."],["Nosotros ___ hambre.",3,"tener","Noi abbiamo fame."],["Los duendes ___ mucho trabajo.",5,"tener","I folletti hanno molto lavoro."],["Yo ___ los ojos verdes.",0,"tener","Io ho gli occhi verdi."],
+ ["Madrid ___ en España.",2,"estar","Madrid è in Spagna."],["Los regalos ___ en el trineo.",5,"estar","I regali sono sulla slitta."],["Hoy Papá Noel ___ enfermo.",2,"estar","Oggi Babbo Natale è malato."],["Hoy yo ___ muy cansada.",0,"estar","Oggi io sono molto stanca."],["¿Dónde ___ los renos?",5,"estar","Dove sono le renne?"],
+ ["Mi madre ___ médica.",2,"ser","Mia madre è medico."],["Nosotros ___ de Italia.",3,"ser","Noi siamo dell'Italia."],["Tú ___ mi mejor amigo.",1,"ser","Tu sei il mio migliore amico."],["Hoy ___ martes.",2,"ser","Oggi è martedì."],["Isa y Dani ___ españoles.",5,"ser","Isa e Dani sono spagnoli."]];
 
 /* bambini in strada: [nome, f/m]; giocattoli: [singolare, plurale, genere, it. sing., it. plur., genere it.]; colori: [4 forme spagnole], [4 forme italiane], tinta */
 const NINOS=[["Lucía","f"],["Mateo","m"],["Carmen","f"],["Pablo","m"],["Sofía","f"],["Hugo","m"],["Martina","f"],["Diego","m"],["Elena","f"],["Álvaro","m"],["Valeria","f"],["Marcos","m"]];
 const JUG=[["pelota","pelotas","f","palla","palle","f"],["coche","coches","m","macchina","macchine","f"],["globo","globos","m","palloncino","palloncini","m"],["tren","trenes","m","treno","treni","m"],["flor","flores","f","fiore","fiori","m"],["lápiz","lápices","m","matita","matite","f"],["estrella","estrellas","f","stella","stelle","f"]];
-const JCOL=[[["rojo","roja","rojos","rojas"],["rosso","rossa","rossi","rosse"],"#d62839"],[["amarillo","amarilla","amarillos","amarillas"],["giallo","gialla","gialli","gialle"],"#ffd02e"],[["verde","verde","verdes","verdes"],["verde","verde","verdi","verdi"],"#2a9d55"],[["azul","azul","azules","azules"],["blu","blu","blu","blu"],"#2273d8"],[["morado","morada","morados","moradas"],["viola","viola","viola","viola"],"#8a3fc4"]];
+const JCOL=[[["rojo","roja","rojos","rojas"],["rosso","rossa","rossi","rosse"],"#d62839"],[["amarillo","amarilla","amarillos","amarillas"],["giallo","gialla","gialli","gialle"],"#ffd02e"],[["verde","verde","verdes","verdes"],["verde","verde","verdi","verdi"],"#2a9d55"],[["azul","azul","azules","azules"],["blu","blu","blu","blu"],"#2273d8"],[["violeta","violeta","violetas","violetas"],["viola","viola","viola","viola"],"#8a3fc4"]];
 const NK=12; /* bambini da accontentare per accendere tutto l'albero */
 
 /* ========== STRUMENTI ========== */
@@ -196,27 +197,27 @@ const num=n=>n<30?UN[n]:n===100?"cien":TEN[n/10|0]+(n%10?" y "+UN[n%10]:"");
 
 /* ========== DOMANDE ========== k = chiave per non ripetere */
 const mk=(k,html,a,wr,exp,say)=>({k,html,a,opts:shuf([a,...shuf([...new Set(wr)].filter(x=>x!==a)).slice(0,2)]),exp,say:say||a});
-function fill(txt,p,v,wr,rule,k){const a=VERB[v][p];return mk(k,`Completa la frase<big>${txt.replace("___","<u>&nbsp;</u>")}</big>`,a,wr,`${txt.replace("___",`<b>${a}</b>`)}<br>${rule}`,txt.replace("___",a))}
+function fill(txt,p,v,wr,rule,k,it){const a=VERB[v][p];return mk(k,`Completa la frase<big>${txt.replace("___","<u>&nbsp;</u>")}</big><small>${it}</small>`,a,wr,`${txt.replace("___",`<b>${a}</b>`)}<br>${rule}`,txt.replace("___",a))}
 function qSal(l){const s=pick(SAL.filter(x=>x[4]<=l));return mk("s"+s[0],s[0],s[1],s[2],s[3])}
-function qLlam(l){const [t,p]=pick(LLAM),F=VERB.llamarse,v=F[p].split(" ")[1];
- return fill(t,p,"llamarse",l>1?[F[(p+1)%6].split(" ")[0]+" "+v,v,F[(p+3)%6]]:F,`<b>Llamarse</b> vuole sempre il pronome: ${PERS[p]} → <b>${F[p]}</b>`,"l"+t)}
+function qLlam(l){const [t,p,it]=pick(LLAM),F=VERB.llamarse,v=F[p].split(" ")[1];
+ return fill(t,p,"llamarse",l>1?[F[(p+1)%6].split(" ")[0]+" "+v,v,F[(p+3)%6]]:F,`<b>Llamarse</b> vuole sempre il pronome: ${PERS[p]} → <b>${F[p]}</b>`,"l"+t,it)}
 function qPers(v){const p=R(6);return mk("p"+v+p,`Verbo <big>${v}</big><small>(${VIT[v]})</small>Qual è la forma per <b>${PERS[p]}</b>?`,VERB[v][p],VERB[v],`${PERS[p]} → <b>${VERB[v][p]}</b><br>${v}: ${VERB[v].join(", ")}`,VERB[v][p])}
 function qDia(l){const i=R(7),n=R(l>1?4:2),d=DIAS[i],nx=DIAS[(i+1)%7],pv=DIAS[(i+6)%7],n2=DIAS[(i+2)%7];
- if(n===0)return mk("d+"+i,`Completa<big>Hoy es ${d}. Mañana es <u>&nbsp;</u></big>`,nx,[pv,DIAS[(i+2)%7],DIAS[(i+3)%7]],`Dopo <b>${d}</b> viene <b>${nx}</b>. (hoy = oggi, mañana = domani)`,`Hoy es ${d}. Mañana es ${nx}.`);
- if(n===1)return mk("d-"+i,`Quale giorno viene prima?<big>¿Qué día va antes del ${d}?</big>`,"el "+pv,["el "+nx,"el "+DIAS[(i+2)%7]],`Prima di <b>${d}</b> c'è <b>${pv}</b>. (antes = prima)`);
+ if(n===0)return mk("d+"+i,`Completa<big>Hoy es ${d}. Mañana es <u>&nbsp;</u></big><small>hoy = oggi · mañana = domani</small>`,nx,[pv,DIAS[(i+2)%7],DIAS[(i+3)%7]],`Dopo <b>${d}</b> viene <b>${nx}</b>.`,`Hoy es ${d}. Mañana es ${nx}.`);
+ if(n===1)return mk("d-"+i,`Quale giorno viene prima?<big>¿Qué día va antes del ${d}?</big><small>antes = prima</small>`,"el "+pv,["el "+nx,"el "+DIAS[(i+2)%7]],`Prima di <b>${d}</b> c'è <b>${pv}</b>.`);
  if(n===2)return mk("d++"+i,`Completa<big>Hoy es ${d}. Pasado mañana es <u>&nbsp;</u></big><small>pasado mañana = dopodomani</small>`,n2,[nx,DIAS[(i+3)%7],pv],`Dopo <b>${d}</b> vengono <b>${nx}</b> e poi <b>${n2}</b>.`,`Hoy es ${d}. Pasado mañana es ${n2}.`);
  return mk("dF",`<big>¿Qué días son el fin de semana?</big><small>fin de semana = fine settimana</small>`,"sábado y domingo",["lunes y martes","jueves y viernes"],"El fin de semana: <b>sábado y domingo</b>.")}
-function qEst(l){const i=R(4),n=R(3);
+function qEst(l){const n=R(3),i=n===0?1+R(3):R(4);
  if(n===0)return mk("e"+i,`<span class="em">${EEM[i]}</span>Come si dice<big>«${EIT[i]}»</big>`,EST[i],EST,`${EIT[i]} = <b>${EST[i]}</b>`);
- if(n===1){const [t,e]=pick(ESTQ);return mk("eq"+t,`<big>${t}</big>¿Qué estación es?`,EST[e],EST,`${t} → <b>${EST[e]}</b>`,t+" Es "+EST[e])}
- const a=EST[(i+1)%4];return mk("e+"+i,`Quale stagione viene dopo?<big>Después ${EST[i].replace(/^el /,"del ").replace(/^la /,"de la ")} viene…</big>`,a,EST.filter(x=>x!==EST[i]),`primavera → verano → otoño → invierno`)}
+ if(n===1){const [t,e,it,gl]=pick(ESTQ);return mk("eq"+t,`<big>${t}</big>${gl?`<small>${gl}</small>`:""}¿Qué estación es?`,EST[e],EST,`${it} → <b>${EST[e]}</b>`,t+" Es "+EST[e])}
+ const a=EST[(i+1)%4];return mk("e+"+i,`Quale stagione viene dopo?<big>Después ${EST[i].replace(/^el /,"del ").replace(/^la /,"de la ")} viene…</big><small>después = dopo</small>`,a,EST.filter(x=>x!==EST[i]),`primavera → verano → otoño → invierno`)}
 const bola=h=>`<svg viewBox="0 0 100 112" role="img" aria-label="una pallina di Natale colorata"><path d="M50 2v14" stroke="#2b1420" stroke-width="3"/><rect x="41" y="13" width="18" height="13" rx="3" fill="#d9a520" stroke="#2b1420" stroke-width="3"/><circle cx="50" cy="66" r="42" fill="${h}" stroke="#2b1420" stroke-width="3"/><path d="M22 60a30 30 0 0 1 18-22" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="7" stroke-linecap="round"/></svg>`;
 function qCol(l){let c=pick(COL);
  if(l<2||R(4)===0)return mk("c"+c[0],`${bola(c[5])}¿De qué color es? <small>(${c[0]})</small>`,c[1],COL.map(x=>x[1]),`${c[0]} = <b>${c[1]}</b>`);
  const N=pick(NOM),pl=R(2);if(pl&&c[1]===c[3])c=pick(COL.filter(x=>x[1]!==x[3]));const f=N[2]==="f",i=1+(pl?2:0)+(f?1:0),a=c[i];
  const forms=c.slice(1,5),w=forms.filter(x=>x!==a),CP=COL.filter(x=>x!==c),o=pick(CP);
  const inv=c[1]===c[2];
- return mk("ca"+c[0]+N[0],`Completa con il colore giusto <small>(${c[0]})</small><big>${pl?(f?"las ":"los ")+N[1]:(f?"la ":"el ")+N[0]} <u>&nbsp;</u></big>`,a,/^(rosa|naranja)$/.test(c[1])?shuf(CP).slice(0,2).map(x=>x[i]):new Set(w).size>1?w:[...w,o[i]],
+ return mk("ca"+c[0]+N[0],`Completa con il colore giusto <small>(${c[0]})</small><big>${pl?(f?"las ":"los ")+N[1]:(f?"la ":"el ")+N[0]} <u>&nbsp;</u></big><small>${pl?N[5]:N[3]}</small>`,a,/^(rosa|naranja|violeta)$/.test(c[1])?shuf(CP).slice(0,2).map(x=>x[i]):new Set(w).size>1?w:[...w,o[i]],
   `${pl?(f?"las ":"los ")+N[1]:(f?"la ":"el ")+N[0]} <b>${a}</b><br>`+(inv?`<b>${c[1]}</b> ${c[3]===c[1]?"non cambia tra maschile e femminile.":`non cambia tra maschile e femminile, solo al plurale: ${c[3]}.`}`:`Il colore si accorda con il nome: ${N[0]} è ${f?"femminile":"maschile"}${pl?" e qui è plurale":""}.`),`${pl?(f?"las ":"los ")+N[1]:(f?"la ":"el ")+N[0]} ${a}`)}
 function nears(n,max){const s=new Set(),sw=(n%10)*10+(n/10|0);[sw,n+10,n-10,n+1,n-1,n%10+10].forEach(x=>{if(x>0&&x<=max&&x!==n)s.add(x)});return [...s].map(num)}
 const SBAD={1:["ono","huno"],2:["dues","does"],3:["tre","tress"],4:["quatro","cuattro"],5:["cinque","zinco"],6:["sei","seys"],7:["sette","siette"],8:["otcho","oco"],9:["nove","nuebe"],10:["dieci","dies"],11:["onze","onche"],12:["doze","doche"],13:["treze","treche"],14:["quatorce","catorze"],15:["quinze","quindice"],
@@ -231,17 +232,16 @@ function qNum(l){const n=0;
 const plG=N=>/z$/.test(N[0])?2:/[aeiou]$/.test(N[0])?0:1,REGLA=["+ s","+ es","z → ces"];let plN=0;
 const plRule=N=>[`Finisce in vocale: si aggiunge <b>-s</b>.`,`Finisce in consonante: si aggiunge <b>-es</b>.`,`Finisce in <b>-z</b>: la z diventa c → <b>-ces</b>.`][plG(N)];
 function qPlu(l){const gr=plN++%3,N=pick(NOM.filter(x=>plG(x)===gr&&(l>1||!/ón$/.test(x[0])))),x=2+R(9),n=R(4),ex=`${N[0]} → <b>${N[1]}</b><br>${plRule(N)}`;
- if(n===0)return mk("pr"+N[0],`Quale regola serve per il plurale? ${N[7]}<big>${N[0]}</big>`,REGLA[gr],REGLA,ex,N[0]+", "+N[1]);
- if(n===1&&l>1){return mk("ps"+N[0],`Qual è il singolare? ${N[7]}<big>${num(x)} ${N[1]} → ${N[2]==="f"?"una":"un"} <u>&nbsp;</u></big>`,N[0],gr===2?[N[0].slice(0,-1)+"ce",N[0].slice(0,-1)+"c"]:gr===1?[N[1].slice(0,-1),N[1]]:[N[1],N[0].slice(0,-1)],ex,N[0])}
- return mk("pl"+N[0],`Metti al plurale ${N[7]}<big>${l>1?`${N[2]==="f"?"una":"un"} ${N[0]} → ${num(x)}`:`${N[0]} →`} <u>&nbsp;</u></big>`,N[1],N[6],ex,(l>1?num(x)+" ":"")+N[1])}
+ if(n===0)return mk("pr"+N[0],`Quale regola serve per il plurale? ${N[7]}<big>${N[0]}</big><small>${N[0]} = ${N[3]}</small>`,REGLA[gr],REGLA,ex,N[0]+", "+N[1]);
+ if(n===1&&l>1){return mk("ps"+N[0],`Qual è il singolare? ${N[7]}<big>${num(x)} ${N[1]} → ${N[2]==="f"?"una":"un"} <u>&nbsp;</u></big><small>${N[5]}</small>`,N[0],gr===2?[N[0].slice(0,-1)+"ce",N[0].slice(0,-1)+"c"]:gr===1?[N[1].slice(0,-1),N[1]]:[N[1],N[0].slice(0,-1)],ex,N[0])}
+ return mk("pl"+N[0],`Metti al plurale ${N[7]}<big>${l>1?`${N[2]==="f"?"una":"un"} ${N[0]} → ${num(x)}`:`${N[0]} →`} <u>&nbsp;</u></big><small>${N[0]} = ${N[3]}</small>`,N[1],N[6],ex,(l>1?num(x)+" ":"")+N[1])}
 function qArt(l){const N=pick(NOM),f=N[2]==="f",n=R(l>1?4:2),g=`<b>${N[0]}</b> è ${f?"femminile":"maschile"} in spagnolo`;
- if(n===0)return mk("a"+N[0],`Scrivi al plurale ${N[7]}<big>${f?"la":"el"} ${N[0]} → <u>&nbsp;</u></big>`,(f?"las ":"los ")+N[1],[(f?"los ":"las ")+N[1],(f?"la ":"el ")+N[1],(f?"las ":"los ")+N[6][0]],`${f?"la":"el"} ${N[0]} → <b>${f?"las":"los"} ${N[1]}</b><br>el → <b>los</b> · la → <b>las</b><br>${plRule(N)}`,(f?"las ":"los ")+N[1]);
- if(n===1)return mk("a1"+N[0],`Come si dice ${N[7]}<big>«${N[4]}»</big>`,(f?"una ":"un ")+N[0],[(f?"un ":"una ")+N[0],"uno "+N[0],(f?"la ":"el ")+N[0]],`${g}: <b>${f?"una":"un"} ${N[0]}</b>.<br>Davanti a un nome si usa <b>un</b>, mai «uno».`);
- if(n===2)return mk("a2"+N[0],`Come si dice ${N[7]}<big>«${N[5]}»</big>`,(f?"las ":"los ")+N[1],[(f?"los ":"las ")+N[1],(f?"la ":"el ")+N[1],"les "+N[1]],`${g}: al plurale <b>${f?"las":"los"} ${N[1]}</b>.<br>el → <b>los</b> · la → <b>las</b>`);
- return mk("a3"+N[0],`Come si dice ${N[7]}<big>«${N[5].replace(/^i /,"dei ").replace(/^gli /,"degli ").replace(/^le /,"delle ")}»</big>`,(f?"unas ":"unos ")+N[1],[(f?"unos ":"unas ")+N[1],(f?"una ":"un ")+N[1],"de "+(f?"las ":"los ")+N[1]],`${g}: <b>${f?"unas":"unos"} ${N[1]}</b>.<br>un → <b>unos</b> · una → <b>unas</b>`)}
-function qVer(l){if(l>1&&R(3)){const [t,p,v,r]=pick(CUAL);return fill(t,p,v,["ser","estar","tener"].map(x=>VERB[x][p]),r,"q"+t)}
- if(R(3)===0)return qPers(pick(["ser","estar","tener"]));
- const [t,p,v]=pick(FRA),q=fill(t,p,v,VERB[v],`${PERS[p]} → <b>${VERB[v][p]}</b>`,"v"+t);q.html=q.html.replace("Completa la frase",`Completa con il verbo <b>${v}</b>`);return q}
+ if(n===0)return mk("a"+N[0],`Scrivi al plurale ${N[7]}<big>${f?"la":"el"} ${N[0]} → <u>&nbsp;</u></big><small>${f?"la":"el"} ${N[0]} = ${N[3]}</small>`,(f?"las ":"los ")+N[1],[(f?"los ":"las ")+N[1],(f?"la ":"el ")+N[1],(f?"las ":"los ")+N[6][0]],`${f?"la":"el"} ${N[0]} → <b>${f?"las":"los"} ${N[1]}</b><br>el → <b>los</b> · la → <b>las</b><br>${plRule(N)}`,(f?"las ":"los ")+N[1]);
+ if(n===1)return mk("a1"+N[0],`Cambia l'articolo: da «${N[3]}» a «${N[4]}» ${N[7]}<big>${f?"la":"el"} ${N[0]} → <u>&nbsp;</u></big>`,(f?"una ":"un ")+N[0],[(f?"un ":"una ")+N[0],"uno "+N[0]],`${g}: <b>${f?"la":"el"} ${N[0]} → ${f?"una":"un"} ${N[0]}</b>.<br>el → <b>un</b> · la → <b>una</b>${f?"":"<br>Davanti a un nome si usa <b>un</b>, mai «uno»."}`);
+ if(n===2)return mk("a2"+N[0],`Come si dice ${N[7]}<big>«${N[5]}»</big><small>${f?"la":"el"} ${N[0]} = ${N[3]}</small>`,(f?"las ":"los ")+N[1],[(f?"los ":"las ")+N[1],(f?"la ":"el ")+N[1],"les "+N[1]],`${g}: al plurale <b>${f?"las":"los"} ${N[1]}</b>.<br>el → <b>los</b> · la → <b>las</b>`);
+ return mk("a3"+N[0],`Come si dice ${N[7]}<big>«${N[5].replace(/^i /,"dei ").replace(/^gli /,"degli ").replace(/^le /,"delle ")}»</big><small>${f?"la":"el"} ${N[0]} = ${N[3]}</small>`,(f?"unas ":"unos ")+N[1],[(f?"unos ":"unas ")+N[1],(f?"una ":"un ")+N[1],"de "+(f?"las ":"los ")+N[1]],`${g}: <b>${f?"unas":"unos"} ${N[1]}</b>.<br>un → <b>unos</b> · una → <b>unas</b>`)}
+function qVer(l){if(R(l>1?4:3)===0)return qPers(pick(["ser","estar","tener"]));
+ const [t,p,v,it]=pick(l>1&&R(3)?FRA2:FRA),q=fill(t,p,v,VERB[v],`${PERS[p]} → <b>${VERB[v][p]}</b><br>${v}: ${VERB[v].join(", ")}`,"v"+t,it);q.html=q.html.replace("Completa la frase",`Completa con il verbo <b>${v}</b>`);return q}
 const alt=(...g)=>(l,i)=>g[i%g.length](l);
 const ZQ={casa:alt(qSal,qLlam,qSal),reloj:alt(qDia,qEst),jug:alt(qCol,qNum),merc:alt(qPlu,qArt),correos:alt(qVer),
  fiesta:alt(qVer,qArt,qNum,qSal,qCol,qDia,qPlu,qEst,qLlam)};
@@ -357,7 +357,8 @@ function zoneMenu(z){const L=lvOf(z.id),s=L[0]&&!L[1]?1:0;
  show(`<h2>${z.ic} ${z.name}</h2><div class="say"><span>${z.who}</span><div><b>${z.wn}:</b> ${z.es}</div></div><p class="c">${z.it}</p>${z.tip?`<div class="tiles">${z.tip.map(t=>`<span class="t">${t}</span>`).join("")}</div>`:""}${lvRow(z)}${started(z)?`<p class="c">Per completare la missione ${manca(miss(z))}.</p>`:""}
  <div class="row"><button class="b" id="go">${L[0]&&L[1]?"Jugar otra vez":started(z)?"Continua la misión":"¡Vamos!"}</button><button class="b w" id="back">${REG}</button></div>`);
  on("#go",()=>mission(z,s));on("#back",street);focusB("#go")}
-function mission(z,l){const free=lvOf(z.id)[l];let qs=free?null:setOf(z,l);if(!qs){qs=build(z.id,l+1,LVL[l].n);if(!free){G.q=G.q||{};G.q[z.id]={l,qs};persist()}}
+function mission(z,l){const free=lvOf(z.id)[l];let qs=free?null:setOf(z,l);if(!qs){qs=build(z.id,l+1,LVL[l].n);if(!free){G.q=G.q||{};G.q[z.id]={l,qs,v:2};persist()}}
+ else if(!free&&G.q[z.id].v!==2){const nw=build(z.id,l+1,LVL[l].n);qs=qs.map(q=>q.ok?q:nw.pop());G.q[z.id]={l,qs,v:2};persist()}
  qs.forEach(q=>{q.ko=false});const td=qs.filter(q=>!q.ok);td.forEach(q=>q.opts=shuf(q.opts));M={z,l,free,all:qs,qs:td,i:0};showQ()}
 /* uscita a meta: messaggio per terminare */
 function leave(z){M=null;if(!started(z))return street();const nx=ZONES[ZONES.indexOf(z)+1];
@@ -392,7 +393,7 @@ function endM(){const {z,l,all:qs,free}=M,zi=ZONES.indexOf(z),lv=lvOf(z.id).slic
 function caught(){SFX.no();const lost=G.pts.map(p=>Math.round(p*.2));G.pts=G.pts.map((p,i)=>p-lost[i]);cold=0;foe=null;if(player.car){player.car.speed=0;player.car=null}player.x=ZONES[0].mk.x+110;player.y=HY[1]-30;persist();
  show(`<h2 class="c">⛄ ¡Brrr! Ti ha preso!</h2><p class="c">Il pupazzo di neve brontolone si è portato via <b>${lost[0]} regali</b>.</p><p class="c sm">Ogni risposta giusta toglie un fiocco ❄ e lo calma.</p><div class="row"><button class="b" id="back">Continuar</button></div>`);on("#back",street);focusB("#back")}
 function frase(){M=null;const g=got();
- if(G.solved){show(`<h2 class="c">La frase segreta</h2><div class="ph2 c">${FRASE.join(" ")}</div><p class="c">Scrivila sul quaderno e dilla alla prof al rientro dalle vacanze!</p><div class="row"><button class="b w" id="hear">🔊</button><button class="b" id="back">${REG}</button></div>`);on("#hear",()=>say(FRASE.join(" ")));on("#back",street);return}
+ if(G.solved){show(`<h2 class="c">La frase segreta</h2><div class="ph2 c">${FRASE.join(" ")}</div><p class="c"><b>${FRASE_IT}</b></p><p class="c sm">${USANZA}</p><p class="c">Scrivila sul quaderno e dilla alla prof al rientro dalle vacanze!</p><div class="row"><button class="b w" id="hear">🔊</button><button class="b" id="back">${REG}</button></div>`);on("#hear",()=>say(FRASE.join(" ")));on("#back",street);return}
  if(g.length<12){const miss=[];ZONES.forEach((z,i)=>lvOf(z.id).forEach((d,l)=>d||miss.push(`${z.name}, ${LVL[l].name}${open(i)?"":" 🔒"}`)));
   show(`<h2>La frase segreta</h2><p>Ogni livello completato ti regala una parola. Con tutte e dodici potrai ricostruire la frase!</p><div class="tiles">${g.slice().sort((a,b)=>FRASE[a].localeCompare(FRASE[b])).map(i=>`<span class="t">${FRASE[i]}</span>`).join("")||"<p>Ancora nessuna parola: completa il primo livello.</p>"}</div>${bar(g.length)}
   <p>Ti mancano <b>${miss.length} parole</b>. Le trovi qui:</p><ul class="miss">${miss.map(x=>`<li>${x}</li>`).join("")}</ul><div class="row"><button class="b" id="back">${REG}</button></div>`);on("#back",street);return}
@@ -401,7 +402,7 @@ function frase(){M=null;const g=got();
  <div class="tiles" id="wl">${ord.map(i=>`<button class="t" data-i="${i}">${FRASE[i]}</button>`).join("")}</div><div id="ffb"></div><div class="row"><button class="b" id="chk">Comprobar</button><button class="b w" id="back">${REG}</button></div>`);
  on("#back",street);drag($("#wl"));
  on("#chk",()=>{const L=[...$("#wl").children],k=L.filter((x,i)=>+x.dataset.i===i).length;L.forEach((x,i)=>{x.classList.remove("sel");x.classList.toggle("okp",+x.dataset.i===i);x.classList.toggle("kop",+x.dataset.i!==i)});
-  if(k===12){G.solved=true;persist();SFX.win();setTimeout(()=>say(FRASE.join(" ")),1700);show(`<h2 class="c">¡Frase secreta descubierta!</h2><div class="ph2 c">${FRASE.join(" ")}</div><p class="c">Scrivila sul quaderno e dilla alla prof al rientro dalle vacanze. Non svelarla ai compagni!</p><div class="row"><button class="b w" id="hear">🔊</button><button class="b" id="back">${REG}</button></div>`);on("#hear",()=>say(FRASE.join(" ")));on("#back",street)}
+  if(k===12){G.solved=true;persist();SFX.win();setTimeout(()=>say(FRASE.join(" ")),1700);show(`<h2 class="c">¡Frase secreta descubierta!</h2><div class="ph2 c">${FRASE.join(" ")}</div><p class="c"><b>${FRASE_IT}</b></p><p class="c sm">${USANZA}</p><p class="c">Scrivila sul quaderno e dilla alla prof al rientro dalle vacanze. Non svelarla ai compagni!</p><div class="row"><button class="b w" id="hear">🔊</button><button class="b" id="back">${REG}</button></div>`);on("#hear",()=>say(FRASE.join(" ")));on("#back",street)}
   else{SFX.no();const bk=$("#back");bk.textContent="Vuelve a intentarlo";bk.onclick=()=>{$$("#wl .t").forEach(x=>x.classList.remove("okp","kop"));$("#ffb").innerHTML="";bk.textContent=REG;bk.onclick=street};$("#ffb").innerHTML=`<div class="fb"><b>${k} ${k===1?"parola è":"parole sono"} al posto giusto</b> (in verde). Sposta le altre e controlla di nuovo.</div>`}})}
 function drag(wl){let D=null,sel=null;const swap=(a,b)=>{const m=document.createTextNode("");a.before(m);b.before(a);m.replaceWith(b)};
  const clear=()=>wl.querySelectorAll(".okp,.kop").forEach(x=>x.classList.remove("okp","kop"));
